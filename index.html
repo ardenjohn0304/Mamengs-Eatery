@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Booking System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🍽️ Gourmet Dining</h1>
+            <p class="tagline">Reserve Your Perfect Dining Experience</p>
+            <p style="margin-top: 15px; font-size: 0.95em;">
+                <a href="admin.html" style="color: white; text-decoration: underline;">📊 Admin Dashboard</a>
+            </p>
+        </div>
+
+        <!-- Main Content -->
+        <div class="booking-wrapper">
+            <!-- Booking Form -->
+            <div class="booking-form-section">
+                <h2>Make a Reservation</h2>
+                
+                <form id="bookingForm">
+                    <!-- Date Section -->
+                    <div class="form-group">
+                        <label for="date">Reservation Date *</label>
+                        <input 
+                            type="date" 
+                            id="date" 
+                            name="date" 
+                            required 
+                            min="" />
+                        <small class="help-text">Select a date at least 24 hours in advance</small>
+                    </div>
+
+                    <!-- Time Section -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="time">Time *</label>
+                            <input 
+                                type="time" 
+                                id="time" 
+                                name="time" 
+                                required />
+                        </div>
+                        <div class="form-group">
+                            <label for="guests">Party Size *</label>
+                            <select id="guests" name="guests" required>
+                                <option value="">Select guests</option>
+                                <option value="1">1 Person</option>
+                                <option value="2">2 People</option>
+                                <option value="3">3 People</option>
+                                <option value="4">4 People</option>
+                                <option value="5">5 People</option>
+                                <option value="6">6 People</option>
+                                <option value="7">7 People</option>
+                                <option value="8">8 People</option>
+                                <option value="9">9 People</option>
+                                <option value="10+">10+ People</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Guest Information -->
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input 
+                            type="text" 
+                            id="name" 
+                            name="name" 
+                            placeholder="John Doe" 
+                            required />
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input 
+                                type="email" 
+                                id="email" 
+                                name="email" 
+                                placeholder="john@example.com" 
+                                required />
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input 
+                                type="tel" 
+                                id="phone" 
+                                name="phone" 
+                                placeholder="+1 (555) 123-4567" 
+                                required />
+                        </div>
+                    </div>
+
+                    <!-- Special Requests -->
+                    <div class="form-group">
+                        <label for="requests">Special Requests</label>
+                        <textarea 
+                            id="requests" 
+                            name="requests" 
+                            placeholder="e.g., window seating, special occasion, dietary requirements"
+                            rows="4"></textarea>
+                    </div>
+
+                    <!-- Price Estimate -->
+                    <div class="price-estimate">
+                        <div class="estimate-row">
+                            <span>Estimated Total per Person:</span>
+                            <span>$45.00</span>
+                        </div>
+                        <div class="estimate-row">
+                            <span>Number of Guests:</span>
+                            <span id="estimateGuests">0</span>
+                        </div>
+                        <div class="estimate-row total">
+                            <span>Estimated Total:</span>
+                            <span id="estimateTotal">$0.00</span>
+                        </div>
+                    </div>
+
+                    <!-- Booking Button -->
+                    <button type="button" class="btn-primary" id="proceedBtn">Proceed to Payment</button>
+
+                    <!-- Disclaimer -->
+                    <p class="disclaimer">
+                        * Required fields. A confirmation email will be sent to you after payment.
+                    </p>
+                </form>
+            </div>
+
+            <!-- Restaurant Info -->
+            <div class="info-section">
+                <div class="info-card">
+                    <h3>Restaurant Info</h3>
+                    <p><strong>Address:</strong><br>123 Culinary Street, Food City, FC 12345</p>
+                    <p><strong>Hours:</strong><br>
+                        Monday - Thursday: 5:00 PM - 11:00 PM<br>
+                        Friday - Saturday: 5:00 PM - 12:00 AM<br>
+                        Sunday: Closed
+                    </p>
+                    <p><strong>Contact:</strong><br>
+                        📞 (555) 123-4567<br>
+                        📧 reservations@gourmetdining.com
+                    </p>
+                </div>
+
+                <div class="info-card">
+                    <h3>Cancellation Policy</h3>
+                    <ul>
+                        <li>Free cancellation up to 24 hours before reservation</li>
+                        <li>After 24 hours: 50% charge applies</li>
+                        <li>No-show: Full charge applies</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <span id="closeModal" class="close">&times;</span>
+            <h2>Payment Details</h2>
+            
+            <div class="booking-summary">
+                <h3>Reservation Summary</h3>
+                <table>
+                    <tr>
+                        <td>Name:</td>
+                        <td id="summaryName"></td>
+                    </tr>
+                    <tr>
+                        <td>Date:</td>
+                        <td id="summaryDate"></td>
+                    </tr>
+                    <tr>
+                        <td>Time:</td>
+                        <td id="summaryTime"></td>
+                    </tr>
+                    <tr>
+                        <td>Party Size:</td>
+                        <td id="summaryGuests"></td>
+                    </tr>
+                    <tr>
+                        <td>Email:</td>
+                        <td id="summaryEmail"></td>
+                    </tr>
+                    <tr>
+                        <td>Phone:</td>
+                        <td id="summaryPhone"></td>
+                    </tr>
+                </table>
+            </div>
+
+            <form id="paymentForm">
+                <div class="form-group">
+                    <label for="cardName">Name on Card *</label>
+                    <input 
+                        type="text" 
+                        id="cardName" 
+                        placeholder="John Doe" 
+                        required />
+                </div>
+
+                <div class="form-group">
+                    <label for="cardNumber">Card Number *</label>
+                    <input 
+                        type="text" 
+                        id="cardNumber" 
+                        placeholder="1234 5678 9012 3456" 
+                        maxlength="19"
+                        required />
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="expiry">Expiry Date *</label>
+                        <input 
+                            type="text" 
+                            id="expiry" 
+                            placeholder="MM/YY" 
+                            maxlength="5"
+                            required />
+                    </div>
+                    <div class="form-group">
+                        <label for="cvv">CVV *</label>
+                        <input 
+                            type="text" 
+                            id="cvv" 
+                            placeholder="123" 
+                            maxlength="4"
+                            required />
+                    </div>
+                </div>
+
+                <div class="payment-total">
+                    <div class="total-row">
+                        <span>Total Amount:</span>
+                        <span id="totalAmount">$0.00</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary" style="width: 100%; margin-top: 20px;">Complete Payment</button>
+                <button type="button" class="btn-secondary" id="cancelPayment" style="width: 100%; margin-top: 10px;">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content success-modal">
+            <h2>✓ Booking Confirmed!</h2>
+            <p>Your reservation has been successfully booked.</p>
+            
+            <div class="success-details">
+                <h3>Confirmation Details</h3>
+                <table>
+                    <tr>
+                        <td>Confirmation Number:</td>
+                        <td id="confirmationNumber"></td>
+                    </tr>
+                    <tr>
+                        <td>Name:</td>
+                        <td id="confirmName"></td>
+                    </tr>
+                    <tr>
+                        <td>Date & Time:</td>
+                        <td id="confirmDateTime"></td>
+                    </tr>
+                    <tr>
+                        <td>Party Size:</td>
+                        <td id="confirmPartySize"></td>
+                    </tr>
+                    <tr>
+                        <td>Amount Paid:</td>
+                        <td id="confirmAmount"></td>
+                    </tr>
+                </table>
+            </div>
+
+            <p class="confirmation-message">
+                A confirmation email has been sent to <span id="confirmEmail"></span>
+            </p>
+
+            <button type="button" class="btn-primary" id="newBookingBtn">Make Another Booking</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
